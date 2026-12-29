@@ -2,616 +2,81 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,viewport-fit=cover"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
 <meta name="theme-color" content="#fff0f6"/>
 <title>Catálogo Digital da Marici</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{background:#fff0f6;color:#2d1b4e;font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;padding-bottom:5rem}
-/* HEADER */
+body{background:#fff0f6;color:#2d1b4e;font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;padding-bottom:3rem}
 .header{background:linear-gradient(135deg,#9333ea,#d946ef);padding:1.25rem 1rem 1rem;text-align:center}
-.header-logo{font-size:1.6rem;font-weight:900;color:#fff;margin-bottom:.15rem;letter-spacing:-.01em}
+.header-logo{font-size:1.6rem;font-weight:900;color:#fff;margin-bottom:.15rem}
 .header-sub{font-size:.8rem;color:#f5d0fe}
-/* SEARCH */
 .search-wrap{padding:.875rem 1rem .5rem;background:#fff0f6;position:sticky;top:0;z-index:99;border-bottom:1px solid #f0d9ff}
-.search-container{position:relative;margin-bottom:.5rem}
-.search-icon{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);font-size:1rem;pointer-events:none}
-.search-input{width:100%;background:#fff;border:2px solid #e9d5ff;border-radius:99px;color:#2d1b4e;padding:.7rem 1rem .7rem 2.6rem;font-size:.95rem;outline:none;transition:border-color .2s}
+.search-input{width:100%;background:#fff;border:2px solid #e9d5ff;border-radius:99px;color:#2d1b4e;padding:.7rem 1rem;font-size:.95rem;outline:none}
 .search-input:focus{border-color:#9333ea}
-/* CATEGORIAS CHIPS */
-.cats-drop{display:none;flex-wrap:wrap;gap:.4rem;padding:.4rem 0 .25rem;animation:fadeIn .15s ease}
-.cats-drop.open{display:flex}
-.cat-chip{flex-shrink:0;background:#fff;border:1.5px solid #e9d5ff;border-radius:99px;color:#7c3aed;padding:.4rem .85rem;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap}
-.cat-chip.active,.cat-chip:active{background:#9333ea;border-color:#9333ea;color:#fff}
-/* CATS BAR */
-.cats-bar{display:flex;gap:.5rem;overflow-x:auto;padding:.5rem 1rem .6rem;scrollbar-width:none;-webkit-overflow-scrolling:touch;background:#fff0f6}
-.cats-bar::-webkit-scrollbar{display:none}
-.cats-bar .cat-chip{flex-shrink:0}
-/* SECTION */
-.section-title{display:flex;align-items:center;gap:.5rem;padding:.75rem 1rem .4rem;font-size:.82rem;font-weight:700;color:#7c3aed;text-transform:uppercase;letter-spacing:.06em}
-/* GRID */
-.prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;padding:0 1rem}
-/* CARD */
-.prod-card{background:#fff;border:1px solid #f0d9ff;border-radius:.875rem;overflow:hidden;transition:transform .15s,box-shadow .15s;cursor:pointer;box-shadow:0 2px 8px rgba(147,51,234,.06)}
-.prod-card:active{transform:scale(.97);box-shadow:none}
-.prod-img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#f9f0ff}
-.prod-img-placeholder{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:2.5rem;background:linear-gradient(135deg,#f9f0ff,#fdf4ff)}
-.prod-body{padding:.65rem .75rem .75rem}
-.prod-nome{font-size:.85rem;font-weight:700;color:#2d1b4e;line-height:1.3;margin-bottom:.2rem}
-.prod-marca{font-size:.68rem;font-weight:600;margin-bottom:.35rem}
-.prod-preco{font-size:1.1rem;font-weight:900;color:#16a34a}
-.prod-preco-old{font-size:.75rem;color:#9ca3af;text-decoration:line-through;margin-bottom:.1rem}
-.prod-promo{font-size:1rem;font-weight:900;color:#9333ea}
-.prod-badge{display:inline-block;background:#fdf4ff;color:#9333ea;border:1px solid #e9d5ff;border-radius:99px;padding:.1rem .45rem;font-size:.65rem;font-weight:700;margin-bottom:.3rem}
-.prod-qtd{font-size:.68rem;color:#16a34a;margin-top:.2rem}
-/* SHARE BTN */
-.share-btn{position:fixed;bottom:1.25rem;right:1.25rem;background:linear-gradient(135deg,#22c55e,#16a34a);border:none;border-radius:99px;color:#fff;padding:.75rem 1.25rem;font-size:.88rem;font-weight:700;cursor:pointer;box-shadow:0 4px 20px rgba(34,197,94,.35);z-index:200;display:flex;align-items:center;gap:.4rem;min-height:48px}
-.share-btn:active{opacity:.85;transform:scale(.97)}
-/* CARD MINI SHARE */
-.card-wrap{position:relative}
-.mini-share{position:absolute;top:.4rem;right:.4rem;z-index:5;background:rgba(255,255,255,.92);border:1px solid #f0d9ff;border-radius:99px;width:2.25rem;height:2.25rem;display:flex;align-items:center;justify-content:center;font-size:1rem;cursor:pointer;box-shadow:0 2px 6px rgba(147,51,234,.15)}
-.mini-share:active{transform:scale(.92)}
-/* SECTION SHARE */
-.section-title{justify-content:space-between}
-.section-share{background:none;border:1px solid #e9d5ff;border-radius:99px;color:#9333ea;padding:.25rem .6rem;font-size:.7rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:.25rem}
-.section-share:active{opacity:.7}
-/* LIGHTBOX */
-.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:500;display:flex;align-items:center;justify-content:center;cursor:zoom-out}
-.lightbox img{max-width:95vw;max-height:90vh;border-radius:.75rem;object-fit:contain}
-/* MODAL */
-.overlay{position:fixed;inset:0;background:rgba(45,27,78,.5);z-index:300;display:flex;align-items:flex-end;justify-content:center}
-.modal{background:#fff;border-radius:1.1rem 1.1rem 0 0;width:100%;max-height:90vh;overflow-y:auto;padding:1.25rem 1rem 2rem}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;padding-bottom:.875rem;border-bottom:1px solid #f0d9ff}
-.modal-title{font-size:1.05rem;font-weight:800;color:#2d1b4e}
-.close-btn{background:none;border:none;color:#9ca3af;font-size:1.6rem;cursor:pointer;padding:.25rem .5rem;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center}
-/* EMPTY */
-.empty{text-align:center;padding:3rem 1rem;color:#9ca3af}
-.empty-icon{font-size:3rem;margin-bottom:.75rem}
-/* IMPORT NOTICE */
-.import-notice{background:#fff;border:2px dashed #e9d5ff;border-radius:.875rem;padding:1.25rem;margin:1rem;text-align:center}
-.import-notice h3{color:#7c3aed;font-size:.95rem;margin-bottom:.5rem}
-.import-notice p{font-size:.78rem;color:#9ca3af;margin-bottom:.875rem;line-height:1.5}
-.btn-import{background:linear-gradient(135deg,#9333ea,#d946ef);border:none;border-radius:.6rem;color:#fff;padding:.75rem 1.25rem;font-size:.88rem;font-weight:700;cursor:pointer;width:100%}
-/* FOOTER */
-.footer{text-align:center;padding:1.5rem 1rem 1rem;font-size:.72rem;color:#c4b5d4}
-/* ANIM */
-@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.chips{display:flex;gap:.5rem;overflow-x:auto;padding:.6rem 1rem;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;background:#fff;border:1.5px solid #e9d5ff;border-radius:99px;color:#7c3aed;padding:.4rem .85rem;font-size:.78rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.chip.active{background:#9333ea;border-color:#9333ea;color:#fff}
+.count{padding:.2rem 1rem .6rem;font-size:.8rem;color:#7c3aed}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;padding:0 1rem}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:#fff;border:1px solid #f0d9ff;border-radius:.875rem;overflow:hidden;box-shadow:0 2px 8px rgba(147,51,234,.06);display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#f9f0ff}
+.ph{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:3rem;background:linear-gradient(135deg,#f9f0ff,#ffe4f3)}
+.body{padding:.6rem .7rem .8rem;display:flex;flex-direction:column;gap:.25rem;flex:1}
+.marca{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#c026d3}
+.nome{font-size:.85rem;font-weight:600;line-height:1.25;flex:1}
+.de{font-size:.75rem;color:#a78bca;text-decoration:line-through}
+.preco{font-size:1.05rem;font-weight:800;color:#7c3aed}
+.btn{display:block;text-align:center;background:#22c55e;color:#fff;text-decoration:none;font-weight:700;font-size:.82rem;padding:.55rem;border-radius:.6rem;margin-top:.4rem}
+.footer{text-align:center;font-size:.75rem;color:#a78bca;padding:1.5rem 1rem 0}
+.empty{grid-column:1/-1;text-align:center;color:#7c3aed;padding:2rem 1rem}
 </style>
 </head>
 <body>
-
 <div class="header">
   <div class="header-logo">🌸 Catálogo Digital da Marici</div>
   <div class="header-sub">Consultora de Beleza · Produtos disponíveis para entrega imediata</div>
 </div>
-
-<div class="search-wrap">
-  <div class="search-container">
-    <span class="search-icon">🔍</span>
-    <input class="search-input" id="busca" type="text"
-      placeholder="Buscar ou toque para ver categorias…"
-      oninput="filtrar()"
-      onfocus="abrirCats()"
-      autocomplete="off"/>
-  </div>
-  <div class="cats-drop" id="cats-drop"></div>
-</div>
-
-<div class="cats-bar" id="cats-bar"></div>
-<div id="catalogo"></div>
-
-<button class="share-btn" onclick="compartilhar()">📲 Compartilhar</button>
-<div class="footer">Marici Yabuki · Consultora de Beleza · Rio Claro, SP</div>
-
-<input type="file" id="importJson" accept=".json" style="display:none" onchange="importarDados(event)"/>
-
+<div class="search-wrap"><input class="search-input" id="busca" type="search" placeholder="🔍 Buscar produto..."/></div>
+<div class="chips" id="marcas"></div>
+<div class="chips" id="cats"></div>
+<div class="count" id="count"></div>
+<div class="grid" id="grid"></div>
+<div class="footer">Marici Yabuki — Consultora de Beleza<br/>Atualizado em 29/12/2026</div>
 <script>
-const LS='bsf_data';
-const WHATS='5519991054593';
-function b64Enc(obj){try{return btoa(unescape(encodeURIComponent(JSON.stringify(obj))));}catch(e){return '';}}
-function b64Dec(str){try{return JSON.parse(decodeURIComponent(escape(atob(str))));}catch(e){return null;}}
-function dataURItoBlob(dataURI){
-  const partes=dataURI.split(',');
-  const mimeMatch=partes[0].match(/:(.*?);/);
-  const mime=mimeMatch?mimeMatch[1]:'image/jpeg';
-  const binario=atob(partes[1]);
-  const arr=new Uint8Array(binario.length);
-  for(let i=0;i<binario.length;i++) arr[i]=binario.charCodeAt(i);
-  return new Blob([arr],{type:mime});
+const PRODUTOS=[{"nome": "Aquavibe Framboesa e Cassis Body Splash 300 ml", "marca": "Avon", "categoria": "Body Splash", "foto": "", "preco": 3000, "de": 3999, "emoji": "💦"}, {"nome": "Avon Care Gel de Limpeza Facial 3 em 1 100g", "marca": "Avon", "categoria": "Skincare", "foto": "", "preco": 1299, "de": 1799, "emoji": "✨"}, {"nome": "Avon Color Trend Lápis Para Delinear os Olhos Marrom Matte", "marca": "Avon", "categoria": "Maquiagem", "foto": "", "preco": 799, "de": 1599, "emoji": "💄"}, {"nome": "Avon Lip Tint Marker Batom E Delineador Labial Vermelho 1Ml", "marca": "Avon", "categoria": "Maquiagem", "foto": "", "preco": 2399, "de": 3999, "emoji": "💄"}, {"nome": "Avon Ultra Color Blush Facial Em Po 8G Rosa Toscano", "marca": "Avon", "categoria": "Maquiagem", "foto": "", "preco": 5999, "de": null, "emoji": "💄"}, {"nome": "Color Trend Multi Stick 6,5g Coral Fresh", "marca": "Avon", "categoria": "Maquiagem", "foto": "", "preco": 2999, "de": null, "emoji": "💄"}, {"nome": "Color Trend Paleta Colecao Chocolate 4,2g", "marca": "Avon", "categoria": "Maquiagem", "foto": "", "preco": 4000, "de": null, "emoji": "💄"}, {"nome": "Creme Depilatório para o Rosto 30g", "marca": "Avon", "categoria": "Depilatório", "foto": "", "preco": 2999, "de": null, "emoji": "🌸"}, {"nome": "Esmalte Coffee Date cor Cappuccino (Cremoso)", "marca": "Avon", "categoria": "Maquiagem", "foto": "", "preco": 599, "de": 849, "emoji": "💄"}, {"nome": "Hidratante Labial 6 em 1", "marca": "Avon", "categoria": "Skincare", "foto": "", "preco": 1999, "de": null, "emoji": "✨"}, {"nome": "Lapis para Delinear os Olhos Color Trend Preto Matte", "marca": "Avon", "categoria": "Maquiagem", "foto": "", "preco": 1599, "de": null, "emoji": "💄"}, {"nome": "Loção Para Remover Maquiagem Dos Olhos", "marca": "Avon", "categoria": "Maquiagem", "foto": "", "preco": 2799, "de": null, "emoji": "💄"}, {"nome": "Luvas de Silicone 120g", "marca": "Avon", "categoria": "Mãos e Pés", "foto": "", "preco": 2499, "de": null, "emoji": "👐"}, {"nome": "Magix Primer Controle De Brilho E Oleosidade", "marca": "Avon", "categoria": "Maquiagem", "foto": "", "preco": 5499, "de": null, "emoji": "💄"}, {"nome": "Máscara Facial de Colágeno de uso único 25g", "marca": "Avon", "categoria": "Skincare", "foto": "", "preco": 2990, "de": null, "emoji": "✨"}, {"nome": "Paleta de Sombras Coffee Date", "marca": "Avon", "categoria": "Maquiagem", "foto": "", "preco": 5499, "de": null, "emoji": "💄"}, {"nome": "Power Stay Batom Preciso Matte 10h Nude Elegante", "marca": "Avon", "categoria": "Maquiagem", "foto": "", "preco": 4999, "de": null, "emoji": "💄"}, {"nome": "Power Stay Batom Preciso Matte 10h Nude Imponente", "marca": "Avon", "categoria": "Maquiagem", "foto": "", "preco": 4999, "de": null, "emoji": "💄"}, {"nome": "Presente Coleção Coffee Date Duo cor Cappuccino (Paleta de sombras + Esmalte Cappuccino + Sacola de presente exclusiva)", "marca": "Avon", "categoria": "Maquiagem", "foto": "", "preco": 7047, "de": null, "emoji": "💄"}, {"nome": "Pur Blanca Noite Deo Colônia 75 ml", "marca": "Avon", "categoria": "Perfume Feminino", "foto": "", "preco": 4990, "de": 7990, "emoji": "🌸"}, {"nome": "Renew Power Sérum 30ml", "marca": "Avon", "categoria": "Skincare", "foto": "", "preco": 16990, "de": null, "emoji": "✨"}, {"nome": "Renew Solar Fps 50 Cor Clara 1.0", "marca": "Avon", "categoria": "Skincare", "foto": "", "preco": 5990, "de": null, "emoji": "✨"}, {"nome": "Sacola Especial Coffee Date Caixa fe Leite (Namorados 2026)", "marca": "Avon", "categoria": "Maquiagem", "foto": "", "preco": 699, "de": null, "emoji": "💄"}, {"nome": "Supershock Volume Max Máscara Para Cílios 10 ml", "marca": "Avon", "categoria": "Maquiagem", "foto": "", "preco": 3499, "de": 4299, "emoji": "💄"}, {"nome": "Batom Cremoso Nude 120 Intense", "marca": "Boticário", "categoria": "Maquiagem", "foto": "", "preco": 3790, "de": null, "emoji": "💄"}, {"nome": "Body Splash Cuide-Se Bem Deleite 200ml", "marca": "Boticário", "categoria": "Body Splash", "foto": "", "preco": 6990, "de": 9590, "emoji": "💦"}, {"nome": "Cuide-Se Bem Loção Desodorante Hidratante Amoruda 50 ml", "marca": "Boticário", "categoria": "Hidratante Corporal", "foto": "", "preco": 1790, "de": null, "emoji": "🧴"}, {"nome": "Cuide-Se Bem Sabonete em Barra Cereja e Fases 4x80g", "marca": "Boticário", "categoria": "Corpo e banho", "foto": "", "preco": 2990, "de": 3990, "emoji": "🛁"}, {"nome": "Cuide-Se Bem Sabonetes em Barra Boa Noite 4x80g", "marca": "Boticário", "categoria": "Sabonete em Barra", "foto": "", "preco": 3990, "de": null, "emoji": "🧼"}, {"nome": "Cuide-Se Bem Sabonetes em Barra Deleite 2x80g", "marca": "Boticário", "categoria": "Sabonete em Barra", "foto": "", "preco": 2890, "de": null, "emoji": "🧼"}, {"nome": "Cuide-Se Bem Sabonetes em Barra Pessegura 4x80g", "marca": "Boticário", "categoria": "Sabonete em Barra", "foto": "", "preco": 3990, "de": null, "emoji": "🧼"}, {"nome": "Desodorante Body Spray Intention 100ml", "marca": "Boticário", "categoria": "Desodorante", "foto": "", "preco": 4799, "de": null, "emoji": "🌿"}, {"nome": "Dr. Botica Sabonete em Barra Poção da Coragem 3x80g", "marca": "Boticário", "categoria": "Corpo e banho infantil", "foto": "", "preco": 3490, "de": 4690, "emoji": "🌸"}, {"nome": "Floratta Blue Desodorante Colônia 75ml", "marca": "Boticário", "categoria": "Perfume Feminino", "foto": "", "preco": 13490, "de": 17990, "emoji": "🌸"}, {"nome": "Floratta Flores Secretas Desodorante Colônia 75ml", "marca": "Boticário", "categoria": "Perfume Feminino", "foto": "", "preco": 17990, "de": null, "emoji": "🌸"}, {"nome": "Floratta Red Desodorante Colônia 75ml", "marca": "Boticário", "categoria": "Perfume Feminino", "foto": "", "preco": 17990, "de": null, "emoji": "🌸"}, {"nome": "Intense Lápis Batom Vinho 1,2g", "marca": "Boticário", "categoria": "Maquiagem", "foto": "", "preco": 3190, "de": null, "emoji": "💄"}, {"nome": "Make B. Pincel para Olhos Duplo", "marca": "Boticário", "categoria": "Maquiagem", "foto": "", "preco": 2990, "de": 3990, "emoji": "💄"}, {"nome": "Nativa Spa Body Splash Desodorante Colônia Ameixa Intensa 200ml", "marca": "Boticário", "categoria": "Perfumaria", "foto": "", "preco": 11490, "de": null, "emoji": "🌸"}, {"nome": "Nativa Spa Creme Perfumado Desodorante Hidratante Corporal Ameixa Intensa 400ml", "marca": "Boticário", "categoria": "Corpo e banho", "foto": "", "preco": 8990, "de": null, "emoji": "🛁"}, {"nome": "Nativa SPA Loção Nutritiva Desodorante Uva Merlot 50 ml", "marca": "Boticário", "categoria": "Hidratante Corporal", "foto": "", "preco": 1990, "de": null, "emoji": "🧴"}, {"nome": "Refil Cuide-Se Bem Creme Hidratante para as Mãos Deleite 40g", "marca": "Boticário", "categoria": "Corpo e banho", "foto": "", "preco": 2490, "de": null, "emoji": "🛁"}, {"nome": "Refil Cuide-Se Bem Loção Desodorante Hidratante Corporal Nuvem 350ml", "marca": "Boticário", "categoria": "Corpo e banho", "foto": "", "preco": 5990, "de": null, "emoji": "🛁"}, {"nome": "Sabonete Em Barra Cuide-se Bem Nuvem 4x80g", "marca": "Boticário", "categoria": "Sabonete em Barra", "foto": "", "preco": 3990, "de": null, "emoji": "🧼"}, {"nome": "Sophie Colônia Hello 100ml", "marca": "Boticário", "categoria": "Perfumaria infantil", "foto": "", "preco": 11990, "de": null, "emoji": "🌸"}, {"nome": "Creme Pentear Cachos Mirabel 150g", "marca": "Casa e Estilo", "categoria": "Bebês e Crianças", "foto": "", "preco": 1999, "de": 2499, "emoji": "👶"}, {"nome": "Escorredor Ajustavel De Pia Candy", "marca": "Casa e Estilo", "categoria": "Casa e Estilo", "foto": "", "preco": 2499, "de": 3499, "emoji": "🏠"}, {"nome": "Escova Massageadora Capilar", "marca": "Casa e Estilo", "categoria": "Casa e Estilo", "foto": "", "preco": 1300, "de": null, "emoji": "🏠"}, {"nome": "Porta Comprimido Florescer", "marca": "Casa e Estilo", "categoria": "Casa e Estilo", "foto": "", "preco": 1499, "de": null, "emoji": "🏠"}, {"nome": "Sapatilha Hidratação 35-36", "marca": "Casa e Estilo", "categoria": "Mãos e Pés", "foto": "", "preco": 4999, "de": 5999, "emoji": "👐"}, {"nome": "Touca de Hidratação Azul", "marca": "Casa e Estilo", "categoria": "Cabelos", "foto": "", "preco": 999, "de": 1299, "emoji": "💇‍♀️"}, {"nome": "Touca Difusora Telada", "marca": "Casa e Estilo", "categoria": "Cabelos", "foto": "", "preco": 1999, "de": 2999, "emoji": "💇‍♀️"}, {"nome": "Batom Bala Marrom Nude Poder SOUL Kiss Me 3,7g", "marca": "Eudora", "categoria": "Maquiagem", "foto": "", "preco": 3999, "de": null, "emoji": "💄"}, {"nome": "Batom Hidratante Castanho Passarela Eudora Make Kiss Me 3,7g", "marca": "Eudora", "categoria": "Maquiagem", "foto": "", "preco": 3999, "de": null, "emoji": "💄"}, {"nome": "Condicionador Siàge Nutri Acid Complex 200ml", "marca": "Eudora", "categoria": "Cabelos", "foto": "", "preco": 5299, "de": null, "emoji": "💇‍♀️"}, {"nome": "Creme Perfumado para Mãos Instance Rosa Absoluta 30g", "marca": "Eudora", "categoria": "Mãos e Pés", "foto": "", "preco": 2299, "de": null, "emoji": "👐"}, {"nome": "Gloss Labial Micro Injection Eudora Make Brown 5,2ml", "marca": "Eudora", "categoria": "Maquiagem", "foto": "", "preco": 4190, "de": 7299, "emoji": "💄"}, {"nome": "Gloss Labial Micro Injection Eudora Make Cherry 5,2ml", "marca": "Eudora", "categoria": "Maquiagem", "foto": "", "preco": 4190, "de": 7299, "emoji": "💄"}, {"nome": "Máscara Capilar Siàge Liso Intenso 250g", "marca": "Eudora", "categoria": "Cabelos", "foto": "", "preco": 7499, "de": null, "emoji": "💇‍♀️"}, {"nome": "Niina Secrets Gloss Labial Luminous Summer Cor 2 Marrom 12g", "marca": "Eudora", "categoria": "Maquiagem", "foto": "", "preco": 3799, "de": null, "emoji": "💄"}, {"nome": "Refil Condicionador Siàge Reconstrói os Fios 400ml", "marca": "Eudora", "categoria": "Cabelos", "foto": "", "preco": 5999, "de": null, "emoji": "💇‍♀️"}, {"nome": "Refil Máscara Capilar Siàge Liso Intenso 250g", "marca": "Eudora", "categoria": "Cabelos", "foto": "", "preco": 5999, "de": null, "emoji": "💇‍♀️"}, {"nome": "Shampoo Siàge Nutri Acid Complex 250ml", "marca": "Eudora", "categoria": "Cabelos", "foto": "", "preco": 4999, "de": null, "emoji": "💇‍♀️"}, {"nome": "Shampoo Siàge Volume Imediato limpa sem ressecar, proporciona sensação de cabelos volumosos e mais cheios sem pesar.", "marca": "Eudora", "categoria": "Cabelos", "foto": "", "preco": 4999, "de": null, "emoji": "💇‍♀️"}, {"nome": "Siàge Máscara Capilar Nutri Acid Complex 250g", "marca": "Eudora", "categoria": "Cabelos", "foto": "", "preco": 5990, "de": 7499, "emoji": "💇‍♀️"}, {"nome": "Óleo em Creme Siàge Nutri Acid.Complex 100ml", "marca": "Eudora", "categoria": "Cabelos", "foto": "", "preco": 4990, "de": 6999, "emoji": "💇‍♀️"}, {"nome": "Batom Matte Faces Queen of Red", "marca": "Natura", "categoria": "Maquiagem", "foto": "", "preco": 956, "de": 2390, "emoji": "💄"}, {"nome": "Body Splash Desodorante Colônia Tododia Ameixa e Flor de Baunilha 200 ml", "marca": "Natura", "categoria": "Body Splash", "foto": "", "preco": 4845, "de": 9690, "emoji": "💦"}, {"nome": "Body Splash Desodorante Colônia Tododia Ameixa e Flor de Baunilha 60 ml", "marca": "Natura", "categoria": "Body Splash", "foto": "", "preco": 3391, "de": 3990, "emoji": "💦"}, {"nome": "Body Splash Desodorante Colônia Tododia Flor de Maçã 200 ml", "marca": "Natura", "categoria": "Perfumaria", "foto": "", "preco": 9690, "de": null, "emoji": "🌸"}, {"nome": "Body Splash Desodorante Colônia Tododia Flor de Pera e Melissa 200 ml", "marca": "Natura", "categoria": "Body Splash", "foto": "", "preco": 9690, "de": null, "emoji": "💦"}, {"nome": "Body Splash Desodorante Colônia Tododia Romã e Flor de Amora 200 ml", "marca": "Natura", "categoria": "Perfumaria", "foto": "", "preco": 9690, "de": null, "emoji": "🌸"}, {"nome": "Body Splash Luna Fascinante 200 ml", "marca": "Natura", "categoria": "Perfumaria", "foto": "", "preco": 7525, "de": 9290, "emoji": "🌸"}, {"nome": "Body Splash Tododia Cereja e Avelã 200 ml", "marca": "Natura", "categoria": "Perfumaria", "foto": "", "preco": 7690, "de": 9690, "emoji": "🌸"}, {"nome": "Body Splash Tododia Flor de Gengibre e Tangerina 200 ml", "marca": "Natura", "categoria": "Body Splash", "foto": "", "preco": 9690, "de": null, "emoji": "💦"}, {"nome": "Body Splash Tododia Morango e Baunilha Dourada 200 ml", "marca": "Natura", "categoria": "Perfumaria", "foto": "", "preco": 9690, "de": null, "emoji": "🌸"}, {"nome": "Body Splash Tododia Noites de Verão Amora e Flor de Pêssego 200 ml", "marca": "Natura", "categoria": "Perfumaria", "foto": "", "preco": 9690, "de": null, "emoji": "🌸"}, {"nome": "Body Splash Tododia Todanoite Chá de Camomila e Lavanda Feminino 200 ml", "marca": "Natura", "categoria": "Body Splash", "foto": "", "preco": 9690, "de": null, "emoji": "💦"}, {"nome": "Bruma Facial Energizante Tododia Flor de Gengibre e Tangerina 100 ml", "marca": "Natura", "categoria": "Skincare", "foto": "", "preco": 5290, "de": null, "emoji": "✨"}, {"nome": "Bruma Facial Hidratante Ekos Açaí 100 ml", "marca": "Natura", "categoria": "Skincare", "foto": "", "preco": 3440, "de": null, "emoji": "✨"}, {"nome": "Condicionador Nutritivo Tododia Pêssego e Amêndoa 280 ml", "marca": "Natura", "categoria": "Cabelos", "foto": "", "preco": 3790, "de": null, "emoji": "💇‍♀️"}, {"nome": "Creme Desodorante Hidratante para o Corpo Ekos Baunilha Amazônica 400 ml", "marca": "Natura", "categoria": "Hidratante Corporal", "foto": "", "preco": 8990, "de": null, "emoji": "🧴"}, {"nome": "Creme Desodorante Hidratante para o Corpo Ekos Cumaru 250 ml", "marca": "Natura", "categoria": "Hidratante Corporal", "foto": "", "preco": 2996, "de": 7490, "emoji": "🧴"}, {"nome": "Creme Desodorante Nutritivo Para o Corpo Tododia Algodão 400 ml", "marca": "Natura", "categoria": "Hidratante Corporal", "foto": "", "preco": 7890, "de": null, "emoji": "🧴"}, {"nome": "Creme Desodorante Nutritivo para o Corpo Tododia Ameixa e Flor de Baunilha", "marca": "Natura", "categoria": "Hidratante Corporal", "foto": "", "preco": 3983, "de": 5690, "emoji": "🧴"}, {"nome": "Creme Desodorante Nutritivo para o Corpo Tododia Ameixa e Flor de Baunilha 400 ml", "marca": "Natura", "categoria": "Hidratante Corporal", "foto": "", "preco": 7890, "de": null, "emoji": "🧴"}, {"nome": "Creme Desodorante Nutritivo para o Corpo Tododia Cereja e Avelã 200 ml", "marca": "Natura", "categoria": "Hidratante Corporal", "foto": "", "preco": 5690, "de": null, "emoji": "🧴"}, {"nome": "Creme Desodorante Nutritivo para o Corpo Tododia Cereja e Avelã 400 ml", "marca": "Natura", "categoria": "Hidratante Corporal", "foto": "", "preco": 7890, "de": null, "emoji": "🧴"}, {"nome": "Creme Desodorante Nutritivo para o Corpo Tododia Flor de Maçã 400 ml", "marca": "Natura", "categoria": "Corpo", "foto": "", "preco": 7890, "de": null, "emoji": "🌸"}, {"nome": "Creme Desodorante Nutritivo para o Corpo Tododia Framboesa e Pimenta Vermelha 100 ml", "marca": "Natura", "categoria": "Hidratante Corporal", "foto": "", "preco": 2419, "de": null, "emoji": "🧴"}, {"nome": "Creme Desodorante Nutritivo para o Corpo Tododia Macadâmia 200 ml", "marca": "Natura", "categoria": "Hidratante Corporal", "foto": "", "preco": 5690, "de": null, "emoji": "🧴"}, {"nome": "Creme Desodorante Nutritivo para o Corpo Tododia Maçã Caramelada e Baunilha 400 ml", "marca": "Natura", "categoria": "Hidratante Corporal", "foto": "", "preco": 4261, "de": 7890, "emoji": "🧴"}, {"nome": "Creme Desodorante Nutritivo para o Corpo Tododia Morango e Baunilha Dourada 400 ml", "marca": "Natura", "categoria": "Hidratante Corporal", "foto": "", "preco": 7890, "de": null, "emoji": "🧴"}, {"nome": "Creme Desodorante Nutritivo para o Corpo Tododia Noz Pecã e Cacau 200 ml", "marca": "Natura", "categoria": "Hidratante Corporal", "foto": "", "preco": 5690, "de": null, "emoji": "🧴"}, {"nome": "Creme Desodorante Nutritivo para o Corpo Tododia Noz Pecã e Cacau 400 ml", "marca": "Natura", "categoria": "Hidratante Corporal", "foto": "", "preco": 7890, "de": null, "emoji": "🧴"}, {"nome": "Creme Desodorante Nutritivo para o Corpo Tododia Romã e Flor de Amora 200 ml", "marca": "Natura", "categoria": "Hidratante Corporal", "foto": "", "preco": 5690, "de": null, "emoji": "🧴"}, {"nome": "Creme Desodorante Nutritivo Para o Corpo Tododia Romã e Flor de Amora 400 ml", "marca": "Natura", "categoria": "Hidratante Corporal", "foto": "", "preco": 7890, "de": null, "emoji": "🧴"}, {"nome": "Creme Energizante Corporal 2 em 1 Tododia Energia 400 ml", "marca": "Natura", "categoria": "Hidratante Corporal", "foto": "", "preco": 7890, "de": null, "emoji": "🧴"}, {"nome": "Creme Nutritivo para as Mãos Tododia Algodão 50 ml", "marca": "Natura", "categoria": "Mãos e Pés", "foto": "", "preco": 3990, "de": null, "emoji": "👐"}, {"nome": "Creme Nutritivo para Mãos Tododia Amora Vermelha e Jabuticaba 50 ml", "marca": "Natura", "categoria": "Mãos e Pés", "foto": "", "preco": 1500, "de": 3990, "emoji": "👐"}, {"nome": "Creme Nutritivo para Mãos Tododia Macadâmia 50 ml", "marca": "Natura", "categoria": "Mãos e Pés", "foto": "", "preco": 1200, "de": 3990, "emoji": "👐"}, {"nome": "Creme Nutritivo para o Corpo Tododia Cereja Negra e Praliné 50 ml", "marca": "Natura", "categoria": "Hidratante Corporal", "foto": "", "preco": 1790, "de": null, "emoji": "🧴"}, {"nome": "Creme Nutritivo Para o Corpo Tododia Framboesa e Pimenta Vermelha 400 ml", "marca": "Natura", "categoria": "Hidratante Corporal", "foto": "", "preco": 7890, "de": null, "emoji": "🧴"}, {"nome": "Creme Nutritivo para o Corpo Tododia Maçã Caramelada e Baunilha 50 ml", "marca": "Natura", "categoria": "Hidratante Corporal", "foto": "", "preco": 1790, "de": null, "emoji": "🧴"}, {"nome": "Creme Sorbet para o Corpo Tododia Noites de Verão Amora e Flor de Pêssego 400 ml", "marca": "Natura", "categoria": "Hidratante Corporal", "foto": "", "preco": 7890, "de": null, "emoji": "🧴"}, {"nome": "Deo Corporal Humor Próprio Desodorante Feminino 100 ml", "marca": "Natura", "categoria": "Desodorante", "foto": "", "preco": 5690, "de": null, "emoji": "🌿"}, {"nome": "Deo Corporal Kaiak Masculino Desodorante em Spray 100 ml", "marca": "Natura", "categoria": "Desodorante", "foto": "", "preco": 5690, "de": null, "emoji": "🌿"}, {"nome": "Deo Corporal Kriska Shock Feminino Desodorante em Spray 100 ml", "marca": "Natura", "categoria": "Desodorante", "foto": "", "preco": 5690, "de": null, "emoji": "🌿"}, {"nome": "Deo Corporal Masculino Kaiak Oceano Desodorante em Spray 100 ml", "marca": "Natura", "categoria": "Desodorante", "foto": "", "preco": 5690, "de": null, "emoji": "🌿"}, {"nome": "Deo Corporal Masculino Natura Homem Desodorante em Spray 100 ml", "marca": "Natura", "categoria": "Desodorante", "foto": "", "preco": 5690, "de": null, "emoji": "🌿"}, {"nome": "Deo Parfum Essencial Oud Masculino 100 ml", "marca": "Natura", "categoria": "Perfumaria", "foto": "", "preco": 28990, "de": null, "emoji": "🌸"}, {"nome": "Desodorante Antitranspirante em Creme Erva Doce 80g", "marca": "Natura", "categoria": "Desodorante", "foto": "", "preco": 1854, "de": 3090, "emoji": "🌿"}, {"nome": "Desodorante Antitranspirante Roll-on Erva Doce 70 ml", "marca": "Natura", "categoria": "Desodorante", "foto": "", "preco": 2990, "de": null, "emoji": "🌿"}, {"nome": "Desodorante Antitranspirante Roll-on Natura Homem Essence 75 ml", "marca": "Natura", "categoria": "Desodorante", "foto": "", "preco": 2490, "de": 2990, "emoji": "🌿"}, {"nome": "Desodorante Antitranspirante Roll-on Natura Homem Nós 75 ml", "marca": "Natura", "categoria": "Desodorante", "foto": "", "preco": 2500, "de": 2990, "emoji": "🌿"}, {"nome": "Desodorante Antitranspirante Roll-on Tododia Algodão 70 ml", "marca": "Natura", "categoria": "Desodorante", "foto": "", "preco": 2990, "de": null, "emoji": "🌿"}, {"nome": "Desodorante Colônia Ekos Frescor Maracujá 150 ml", "marca": "Natura", "categoria": "Perfumaria", "foto": "", "preco": 12990, "de": null, "emoji": "🌸"}, {"nome": "Desodorante Colônia Ekos Frescor Maracujá Natureza dos Sonhos 150 ml", "marca": "Natura", "categoria": "Perfumaria", "foto": "", "preco": 9515, "de": 13790, "emoji": "🌸"}, {"nome": "Desodorante Colônia Humor da Minha Vida Feminino 75 ml", "marca": "Natura", "categoria": "Perfumaria", "foto": "", "preco": 16490, "de": null, "emoji": "🌸"}, {"nome": "Desodorante Colônia Humor Próprio Feminino 75 ml", "marca": "Natura", "categoria": "Perfumaria", "foto": "", "preco": 16490, "de": null, "emoji": "🌸"}, {"nome": "Desodorante Colônia Kaiak Masculino 100 ml", "marca": "Natura", "categoria": "Perfumaria", "foto": "", "preco": 18990, "de": null, "emoji": "🌸"}, {"nome": "Desodorante Colônia Kaiak O2 Feminino 100 ml", "marca": "Natura", "categoria": "Perfume Feminino", "foto": "", "preco": 9900, "de": 18990, "emoji": "🌸"}, {"nome": "Desodorante Colônia Kaiak Oceano Masculino 100 ml", "marca": "Natura", "categoria": "Perfumaria", "foto": "", "preco": 18990, "de": null, "emoji": "🌸"}, {"nome": "Desodorante Colônia Kriska Flores Feminino 100 ml", "marca": "Natura", "categoria": "Perfumaria", "foto": "", "preco": 16990, "de": null, "emoji": "🌸"}, {"nome": "Desodorante Colônia Luna Absoluta Feminino 75 ml", "marca": "Natura", "categoria": "Perfumaria", "foto": "", "preco": 18590, "de": null, "emoji": "🌸"}, {"nome": "Desodorante Corporal Essencial Exclusivo Feminino 100 ml", "marca": "Natura", "categoria": "Desodorante", "foto": "", "preco": 4500, "de": 7290, "emoji": "🌿"}, {"nome": "Desodorante Corporal Kaiak Aventura Feminino 100 ml", "marca": "Natura", "categoria": "Desodorante", "foto": "", "preco": 2500, "de": 5690, "emoji": "🌿"}, {"nome": "Desodorante Corporal Kaiak Feminino 100 ml", "marca": "Natura", "categoria": "Desodorante", "foto": "", "preco": 5690, "de": null, "emoji": "🌿"}, {"nome": "Desodorante Hidratante Corporal Iluminador Tododia Framboesa e Pimenta Vermelha 125 ml", "marca": "Natura", "categoria": "Hidratante Corporal", "foto": "", "preco": 2000, "de": null, "emoji": "🧴"}, {"nome": "Desodorante Hidratante Corporal Perfumado Luna Ousadia 125 ml", "marca": "Natura", "categoria": "Hidratante Corporal", "foto": "", "preco": 5380, "de": null, "emoji": "🧴"}, {"nome": "Desodorante Roll-on Tododia Zero Alumínio 70 ml", "marca": "Natura", "categoria": "Desodorante", "foto": "", "preco": 2990, "de": null, "emoji": "🌿"}, {"nome": "Desodorante Spray Corporal Kriska 100 ml", "marca": "Natura", "categoria": "Desodorante", "foto": "", "preco": 2500, "de": 5690, "emoji": "🌿"}, {"nome": "Essência para Cabelos Tododia Cereja e Avelã 60 ml", "marca": "Natura", "categoria": "Cabelos", "foto": "", "preco": 4990, "de": null, "emoji": "💇‍♀️"}, {"nome": "Gelatina Cachos e Crespos Tododia Amora e Óleo de Coco 240 g", "marca": "Natura", "categoria": "Cabelos", "foto": "", "preco": 3990, "de": null, "emoji": "💇‍♀️"}, {"nome": "Geleia de Banho com Partículas Iluminadoras Meu Primeiro Humor 75 ml", "marca": "Natura", "categoria": "Sabonete Líquido", "foto": "", "preco": 2450, "de": null, "emoji": "🧼"}, {"nome": "Gloss Labial Tododia Amora Vermelha e Jabuticaba 10 ml", "marca": "Natura", "categoria": "Maquiagem", "foto": "", "preco": 1196, "de": 2990, "emoji": "💄"}, {"nome": "Gloss Labial Tododia Maçã Verde e Água de Coco 10 ml", "marca": "Natura", "categoria": "Maquiagem", "foto": "", "preco": 1220, "de": 3050, "emoji": "💄"}, {"nome": "Hidratante Facial Clareador Faces Pele Mista a Oleosa FPS 15 50 ml", "marca": "Natura", "categoria": "Rosto", "foto": "", "preco": 4990, "de": null, "emoji": "🌸"}, {"nome": "Ilía Body Splash Desodorante Colônia 200 ml", "marca": "Natura", "categoria": "Perfumaria", "foto": "", "preco": 6169, "de": 9290, "emoji": "🌸"}, {"nome": "Kaiak Aventura Desodorante Colônia 100ml", "marca": "Natura", "categoria": "Perfume Masculino", "foto": "", "preco": 18990, "de": null, "emoji": "🌿"}, {"nome": "Kaiak Clássico Desodorante Colônia 100ml", "marca": "Natura", "categoria": "Perfume Feminino", "foto": "", "preco": 13290, "de": 18990, "emoji": "🌸"}, {"nome": "Kaiak Masculino Miniatura 25 ml", "marca": "Natura", "categoria": "Perfume Masculino", "foto": "", "preco": 2648, "de": 6620, "emoji": "🌿"}, {"nome": "Kit Lumina Cacheados Shampoo, Condicionador e Creme para Pentear (3 produtos)", "marca": "Natura", "categoria": "Cabelos", "foto": "", "preco": 11949, "de": null, "emoji": "💇‍♀️"}, {"nome": "Lenços Umedecidos com Fragrância Mamãe e Bebê 16 folhas", "marca": "Natura", "categoria": "Infantil", "foto": "", "preco": 2290, "de": null, "emoji": "🌸"}, {"nome": "Multiprotetor Clareador de Manchas Solares FPS 70 Chronos Derma Cor 2", "marca": "Natura", "categoria": "Skincare", "foto": "", "preco": 12500, "de": null, "emoji": "✨"}, {"nome": "Máscara Concentrada Crono Capilar Tododia Nutre 250 ml", "marca": "Natura", "categoria": "Máscara Capilar", "foto": "", "preco": 5190, "de": null, "emoji": "💇‍♀️"}, {"nome": "Máscara Concentrada Crono Capilar Tododia Repara 250 ml", "marca": "Natura", "categoria": "Máscara Capilar", "foto": "", "preco": 5190, "de": null, "emoji": "💇‍♀️"}, {"nome": "Nature Sabonetes em Barra Mistureba 4X90G", "marca": "Natura", "categoria": "Bebês e Crianças", "foto": "", "preco": 3000, "de": null, "emoji": "👶"}, {"nome": "Polpa Desodorante Hidratante para o Corpo Ekos Castanha 400 ml", "marca": "Natura", "categoria": "Hidratante Corporal", "foto": "", "preco": 5800, "de": 8990, "emoji": "🧴"}, {"nome": "Protetor Facial Gel Creme FPS 30 FPUVA 10 Fotoequilíbrio 50 g", "marca": "Natura", "categoria": "Proteção Solar", "foto": "", "preco": 4500, "de": 9790, "emoji": "☀️"}, {"nome": "Protetor Facial Gel Creme FPS 60 FPUVA 20 Fotoequilíbrio 50 g", "marca": "Natura", "categoria": "Proteção Solar", "foto": "", "preco": 6000, "de": 10790, "emoji": "☀️"}, {"nome": "Pó Compacto Translúcido com Estojo", "marca": "Natura", "categoria": "Maquiagem", "foto": "", "preco": 3990, "de": null, "emoji": "💄"}, {"nome": "Refil Blush Intense Me Una 6g Bronze Perolado", "marca": "Natura", "categoria": "Maquiagem", "foto": "", "preco": 6990, "de": null, "emoji": "💄"}, {"nome": "Refil Creme Desodorante Hidratante para o Corpo Ekos Baunilha Amazônica 400 ml", "marca": "Natura", "categoria": "Hidratante Corporal", "foto": "", "preco": 6990, "de": null, "emoji": "🧴"}, {"nome": "Refil Creme Desodorante Nutritivo para o Corpo Tododia Algodão 400 ml", "marca": "Natura", "categoria": "Hidratante Corporal", "foto": "", "preco": 5890, "de": null, "emoji": "🧴"}, {"nome": "Refil Creme Desodorante Nutritivo para o Corpo Tododia Tâmara e Canela 400 ml", "marca": "Natura", "categoria": "Refil Hidratante Corporal", "foto": "", "preco": 5890, "de": null, "emoji": "🧴"}, {"nome": "Refil Creme Nutritivo para o Corpo Tododia Ameixa e Flor de Baunilha 400 ml", "marca": "Natura", "categoria": "Refil Hidratante Corporal", "foto": "", "preco": 3946, "de": 5890, "emoji": "🧴"}, {"nome": "Refil Deo Corporal Desodorante Masculino Natura Homem 100 ml", "marca": "Natura", "categoria": "Desodorante", "foto": "", "preco": 3350, "de": 4490, "emoji": "🌿"}, {"nome": "Refil Deo Corporal Masculino Kaiak Desodorante em Spray 100 ml", "marca": "Natura", "categoria": "Desodorante", "foto": "", "preco": 4490, "de": null, "emoji": "🌿"}, {"nome": "Refil Deo Corporal Masculino Kaiak Oceano Desodorante em Spray 100 ml", "marca": "Natura", "categoria": "Desodorante", "foto": "", "preco": 2800, "de": 4490, "emoji": "🌿"}, {"nome": "Refil Desodorante Corporal Feminino Luna Clássico 100 ml", "marca": "Natura", "categoria": "Desodorante", "foto": "", "preco": 4490, "de": null, "emoji": "🌿"}, {"nome": "Refil Desodorante Corporal Luna Absoluta 100 ml", "marca": "Natura", "categoria": "Desodorante", "foto": "", "preco": 2739, "de": 4490, "emoji": "🌿"}, {"nome": "Refil Desodorante Corporal Masculino Kaiak Aventura 100 ml", "marca": "Natura", "categoria": "Desodorante", "foto": "", "preco": 2800, "de": 4490, "emoji": "🌿"}, {"nome": "Refil Desodorante Corporal Meu Primeiro Humor Feminino 100 ml", "marca": "Natura", "categoria": "Desodorante", "foto": "", "preco": 4490, "de": null, "emoji": "🌿"}, {"nome": "Refil Gel de Banho Energizante para o Corpo Tododia Energia 300 ml", "marca": "Natura", "categoria": "Sabonete Líquido", "foto": "", "preco": 1536, "de": 3840, "emoji": "🧼"}, {"nome": "Refil Sabonete Líquido em Gel Tododia Ameixa e Flor de Baunilha 300 ml", "marca": "Natura", "categoria": "Refil Sabonete Líquido", "foto": "", "preco": 2690, "de": 3840, "emoji": "🧼"}, {"nome": "Refil Sabonete Líquido em Gel Tododia Tâmara e Canela 300 ml", "marca": "Natura", "categoria": "Refil Sabonete Líquido", "foto": "", "preco": 2611, "de": 3840, "emoji": "🧼"}, {"nome": "Refil Shampoo Antiqueda e Crescimento Lumina 300 ml", "marca": "Natura", "categoria": "Cabelos", "foto": "", "preco": 4190, "de": null, "emoji": "💇‍♀️"}, {"nome": "Sabonete em Barra Cremoso e Decorado Puro Vegetal Ekos Castanha 100 g", "marca": "Natura", "categoria": "Sabonete em Barra", "foto": "", "preco": 1240, "de": null, "emoji": "🧼"}, {"nome": "Sabonete em Barra Cremoso e Esfoliante Puro Vegetal Ekos Maracujá 100 g", "marca": "Natura", "categoria": "Banho", "foto": "", "preco": 1240, "de": null, "emoji": "🛁"}, {"nome": "Sabonete em Barra Cremoso Ekos Maracujá Natureza dos Sonhos 4 un de 100 g", "marca": "Natura", "categoria": "Banho", "foto": "", "preco": 4590, "de": null, "emoji": "🛁"}, {"nome": "Sabonete em barra cremoso puro vegetal Ekos Castanha 100 g", "marca": "Natura", "categoria": "Sabonete em Barra", "foto": "", "preco": 1113, "de": 1590, "emoji": "🧼"}, {"nome": "Sabonete em Barra Kaiak Oceano Feminino 90 g", "marca": "Natura", "categoria": "Banho", "foto": "", "preco": 1155, "de": 1650, "emoji": "🛁"}, {"nome": "Sabonete em Barra Natura Homem 3 unidades de 110g cada", "marca": "Natura", "categoria": "Sabonete em Barra", "foto": "", "preco": 5440, "de": null, "emoji": "🧼"}, {"nome": "Sabonete em Barra Puro Vegetal Luna 2 un de 90 g cada", "marca": "Natura", "categoria": "Banho", "foto": "", "preco": 2689, "de": 3240, "emoji": "🛁"}, {"nome": "Sabonete em Barra Puro Vegetal Mamãe e Bebê 2 un de 100 g", "marca": "Natura", "categoria": "Banho Infantil", "foto": "", "preco": 2512, "de": 3140, "emoji": "🌸"}, {"nome": "Sabonete em Barra Puro Vegetal Tododia Algodão 5 un de 90 g cada", "marca": "Natura", "categoria": "Sabonete em Barra", "foto": "", "preco": 3490, "de": null, "emoji": "🧼"}, {"nome": "Sabonete em Barra Puro Vegetal Tododia Algodão 90 g", "marca": "Natura", "categoria": "Sabonete em Barra", "foto": "", "preco": 1192, "de": 1490, "emoji": "🧼"}, {"nome": "Sabonete em Barra Puro Vegetal Tododia Amora e Flor de Pêssego 5 un de 90 g", "marca": "Natura", "categoria": "Sabonete em Barra", "foto": "", "preco": 3490, "de": null, "emoji": "🧼"}, {"nome": "Sabonete em Barra Puro Vegetal Tododia Amora Vermelha e Jabuticaba 5 un de 90 g cada", "marca": "Natura", "categoria": "Sabonete em Barra", "foto": "", "preco": 3490, "de": null, "emoji": "🧼"}, {"nome": "Sabonete em Barra Puro Vegetal Tododia Amora Vermelha e Jabuticaba 90 g", "marca": "Natura", "categoria": "Sabonete em Barra", "foto": "", "preco": 750, "de": null, "emoji": "🧼"}, {"nome": "Sabonete em Barra Puro Vegetal Tododia Cereja e Avelã 2 un de 90 g", "marca": "Natura", "categoria": "Banho", "foto": "", "preco": 2090, "de": null, "emoji": "🛁"}, {"nome": "Sabonete em Barra Puro Vegetal Tododia Energia Flor de Gengibre e Tangerina 5 un de 90 g", "marca": "Natura", "categoria": "Sabonete em Barra", "foto": "", "preco": 3490, "de": null, "emoji": "🧼"}, {"nome": "Sabonete em Barra Puro Vegetal Tododia Macadâmia 2 un de 90 g", "marca": "Natura", "categoria": "Banho", "foto": "", "preco": 2090, "de": null, "emoji": "🛁"}, {"nome": "Sabonete em Barra Puro Vegetal Tododia Macadâmia 90 g", "marca": "Natura", "categoria": "Sabonete em Barra", "foto": "", "preco": 750, "de": null, "emoji": "🧼"}, {"nome": "Sabonete em Barra Puro Vegetal Tododia Manga Rosa e Água de Coco 5 un de 90 g", "marca": "Natura", "categoria": "Sabonete em Barra", "foto": "", "preco": 3490, "de": null, "emoji": "🧼"}, {"nome": "Sabonete em Barra Puro Vegetal Tododia Maçã Caramelada e Baunilha 5 un de 90 g", "marca": "Natura", "categoria": "Sabonete em Barra", "foto": "", "preco": 3090, "de": 3490, "emoji": "🧼"}, {"nome": "Sabonete em Barra Puro Vegetal Tododia Morango e Baunilha Dourada 5 un de 90 g cada", "marca": "Natura", "categoria": "Banho", "foto": "", "preco": 3490, "de": null, "emoji": "🛁"}, {"nome": "Sabonete em Barra Puro Vegetal Tododia Noz Pecã e Cacau 2 un de 90 g", "marca": "Natura", "categoria": "Banho", "foto": "", "preco": 2090, "de": null, "emoji": "🛁"}, {"nome": "Sabonete em Barra Puro Vegetal Tododia Noz Pecã e Cacau 5 un de 90 g cada", "marca": "Natura", "categoria": "Sabonete em Barra", "foto": "", "preco": 3490, "de": null, "emoji": "🧼"}, {"nome": "Sabonete em Barra Puro Vegetal Tododia Romã e Flor de Amora 5 un de 90 g", "marca": "Natura", "categoria": "Sabonete em Barra", "foto": "", "preco": 2800, "de": 3490, "emoji": "🧼"}, {"nome": "Sabonete em Barra Puro Vegetal Tododia Todanoite Chá de Camomila e Lavanda 5 un de 90 g cada", "marca": "Natura", "categoria": "Banho", "foto": "", "preco": 3490, "de": null, "emoji": "🛁"}, {"nome": "Sabonete em Barra Puro Vegetal Tododia Tâmara e Canela 5 un de 90 g cada", "marca": "Natura", "categoria": "Sabonete em Barra", "foto": "", "preco": 2967, "de": 3490, "emoji": "🧼"}, {"nome": "Sabonete em Barra Puro Vegetal Tododia Tâmara e Canela 90 g", "marca": "Natura", "categoria": "Sabonete em Barra", "foto": "", "preco": 750, "de": null, "emoji": "🧼"}, {"nome": "Sabonete Líquido Cremoso para o Corpo Tododia Flor de Pera e Melissa 300 ml", "marca": "Natura", "categoria": "Sabonete Líquido", "foto": "", "preco": 5090, "de": null, "emoji": "🧼"}, {"nome": "Sabonete Líquido Cremoso para o Corpo Tododia Framboesa e Pimenta Vermelha 100 ml", "marca": "Natura", "categoria": "Banho", "foto": "", "preco": 2081, "de": null, "emoji": "🛁"}, {"nome": "Sabonete Líquido em Gel Tododia Romã e Flor de Amora 300 ml", "marca": "Natura", "categoria": "Sabonete Líquido", "foto": "", "preco": 5090, "de": null, "emoji": "🧼"}, {"nome": "Sabonete Líquido em Gel Tododia Tâmara e Canela 300 ml", "marca": "Natura", "categoria": "Sabonete Líquido", "foto": "", "preco": 5090, "de": null, "emoji": "🧼"}, {"nome": "Sabonete Líquido para o Corpo com Partículas Iluminadoras Kriska 125 ml", "marca": "Natura", "categoria": "Banho", "foto": "", "preco": 2088, "de": 3480, "emoji": "🛁"}, {"nome": "Sabonete Líquido para o Corpo Luna Absoluta 100 ml", "marca": "Natura", "categoria": "Sabonete Líquido", "foto": "", "preco": 2450, "de": null, "emoji": "🧼"}, {"nome": "Sabonete Líquido Íntimo Tododia Cereja e Avelã 200 ml", "marca": "Natura", "categoria": "Sabonete Líquido", "foto": "", "preco": 2790, "de": 5090, "emoji": "🧼"}, {"nome": "Shampoo Cabelo e Corpo Refrescante Kaiak Masculino 125 ml", "marca": "Natura", "categoria": "Cabelos", "foto": "", "preco": 3590, "de": null, "emoji": "💇‍♀️"}, {"nome": "Shampoo Estimulante Antiqueda e Crescimento Lumina 300 ml", "marca": "Natura", "categoria": "Cabelos", "foto": "", "preco": 5690, "de": null, "emoji": "💇‍♀️"}, {"nome": "Shampoo Nutritivo Tododia Pêssego e Amêndoa 300 ml", "marca": "Natura", "categoria": "Cabelos", "foto": "", "preco": 3590, "de": null, "emoji": "💇‍♀️"}, {"nome": "Tododia Framboesa e Pimenta Vermelha Body Splash Desodorante Colônia Feminino 200 ml", "marca": "Natura", "categoria": "Body Splash", "foto": "", "preco": 5814, "de": 9690, "emoji": "💦"}, {"nome": "Tododia Limão Siciliano e Flor de Gardênia Body Splash Feminino 200 ml", "marca": "Natura", "categoria": "Body Splash", "foto": "", "preco": 9670, "de": null, "emoji": "💦"}, {"nome": "Tododia Maçã Caramelada e Baunilha Gloss Labial 10ml", "marca": "Natura", "categoria": "Maquiagem", "foto": "", "preco": 2093, "de": 2990, "emoji": "💄"}, {"nome": "Una Artisan Deo Parfum Feminino 75 ml", "marca": "Natura", "categoria": "Perfumaria", "foto": "", "preco": 32990, "de": null, "emoji": "🌸"}, {"nome": "Água de Colônia sem Álcool Mamãe e Bebê 100 ml", "marca": "Natura", "categoria": "Perfumaria Infantil", "foto": "", "preco": 8990, "de": null, "emoji": "🌸"}, {"nome": "Botik Creme Multifuncional Cica/Pantenol/Ceramidas PRM 10g", "marca": "O Boticário", "categoria": "Skincare", "foto": "", "preco": 3990, "de": null, "emoji": "✨"}, {"nome": "Cuide-Se Bem Loção Desodorante Hidratante Corporal Amoruda 400ml", "marca": "O Boticário", "categoria": "Hidratante Corporal", "foto": "", "preco": 5590, "de": 7890, "emoji": "🧴"}, {"nome": "Cuide-Se Bem Loção Desodorante Hidratante Corporal Cereja e Fases 400ml", "marca": "O Boticário", "categoria": "Hidratante Corporal", "foto": "", "preco": 5590, "de": 7890, "emoji": "🧴"}, {"nome": "Cuide-Se Bem Loção Desodorante Hidratante Corporal Deleite 400ml", "marca": "O Boticário", "categoria": "Hidratante Corporal", "foto": "", "preco": 8290, "de": null, "emoji": "🧴"}, {"nome": "Cuide-Se Bem Sabonete em Barra Amoruda 2x80g", "marca": "O Boticário", "categoria": "Sabonete em Barra", "foto": "", "preco": 1590, "de": 2490, "emoji": "🧼"}, {"nome": "Cuide-Se Bem Sabonete em Barra Boa Noite 2x80g", "marca": "O Boticário", "categoria": "Sabonete em Barra", "foto": "", "preco": 2890, "de": null, "emoji": "🧼"}];
+const MARCAS=["Avon", "Boticário", "Casa e Estilo", "Eudora", "Natura", "O Boticário"], CATS=["Hidratante Corporal", "Maquiagem", "Desodorante", "Sabonete em Barra", "Perfumaria", "Cabelos", "Banho", "Body Splash", "Skincare", "Sabonete Líquido", "Mãos e Pés", "Perfume Feminino", "Corpo e banho", "Casa e Estilo", "Bebês e Crianças", "Perfume Masculino", "Máscara Capilar", "Proteção Solar", "Refil Hidratante Corporal", "Refil Sabonete Líquido", "Depilatório", "Corpo e banho infantil", "Perfumaria infantil", "Corpo", "Rosto", "Infantil", "Banho Infantil", "Perfumaria Infantil"];
+let marcaAtiva='', catAtiva='';
+const brl=c=>'R$ '+(c/100).toFixed(2).replace('.',',');
+function chips(el,lista,atual,fn){
+  el.innerHTML='';
+  const todos=document.createElement('button');todos.className='chip'+(atual===''?' active':'');todos.textContent='Todos';
+  todos.onclick=()=>fn('');el.appendChild(todos);
+  lista.forEach(v=>{const b=document.createElement('button');b.className='chip'+(atual===v?' active':'');b.textContent=v;b.onclick=()=>fn(v);el.appendChild(b);});
 }
-const ICONE={
-  'Sabonete em Barra':'🧼','Sabonete Líquido':'🧴','Hidratante Corporal':'💆',
-  'Desodorante':'💨','Cabelos':'💇','Óleo Corporal':'✨','Perfume Feminino':'🌸',
-  'Frescor/Águas':'💧','Body Splash':'🌊','Skincare':'🧖','Maquiagem':'💄',
-  'Mãos e Pés':'💅','Proteção Solar':'☀️','Bebês e Crianças':'👶',
-  'Perfume Masculino':'🏔️','Cuidados Masculinos':'🧔','Casa e Estilo':'🏠',
-  'CPV':'📦','Acessórios':'👜','Lingerie':'👗','Presentes':'🎁','Depilatório':'🪒'
-};
-const COR={
-  'Natura':'#00a651','Avon':'#e31837','Boticário':'#8b0051','Casa e Estilo':'#f5a623',
-  'QDB':'#0070c0','DeMillus':'#c8006a','Abelha Rainha':'#f4c430','CPV':'#5b2d8e',
-  'Eudora':'#d4006c','O.U.I.':'#7c3aed'
-};
-
-function fmt(v){return new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(v||0);}
-function fmtData(d){if(!d)return'';const[y,m,dd]=d.split('-');return`${dd}/${m}`;}
-function fmtDataCompleta(d){if(!d)return'';const[y,m,dd]=d.split('-');return`${dd}/${m}/${y}`;}
-
-function validadeMaisProxima(nome){
-  const lotesProd=DB.lotes.filter(l=>l.nome===nome&&l.validade);
-  if(!lotesProd.length) return null;
-  const vendidoPorLote={};
-  DB.vendas.forEach(v=>(v.itens||[]).forEach(it=>{vendidoPorLote[it.lote]=(vendidoPorLote[it.lote]||0)+it.qtd;}));
-  const disponiveis=lotesProd.filter(l=>(l.qtdComprada-(vendidoPorLote[l.id]||0))>0);
-  const relevantes=disponiveis.length?disponiveis:lotesProd;
-  return relevantes.reduce((min,l)=>!min||l.validade<min?l.validade:min,null);
-}
-function icone(cat){return ICONE[cat]||'📦';}
-function cor(marca){return COR[marca]||'#7c3aed';}
-
-let DB={produtos:[],lotes:[],vendas:[]};
-let catAtiva='Todas';
-const CAT_VENCENDO='⏰ Vencendo em breve';
-const MESES_VENCENDO=12;
-const CAT_PROMOCAO='🔥 Imperdíveis';
-
-function estaVencendo(validade){
-  if(!validade) return false;
-  const hoje=new Date(); hoje.setHours(0,0,0,0);
-  const limite=new Date(hoje); limite.setMonth(limite.getMonth()+MESES_VENCENDO);
-  const dataVal=new Date(validade+'T00:00:00');
-  return dataVal>=hoje&&dataVal<=limite;
-}
-
-function estaEmPromocao(p){
-  if(!(p.precoPromocional>0)) return false;
-  if(!p.validadePromocao) return true;
-  return new Date(p.validadePromocao+'T23:59:59')>new Date();
-}
-
-function carregar(){
-  try{
-    const d=JSON.parse(localStorage.getItem(LS)||'{}');
-    DB.produtos=d.produtos||[];
-    DB.lotes=d.lotes||[];
-    DB.vendas=d.vendas||[];
-  }catch(e){DB={produtos:[],lotes:[],vendas:[]};}
-}
-
-function calcEstoque(){
-  const est={};
-  DB.lotes.forEach(l=>{
-    const vendido=DB.vendas.reduce((s,v)=>
-      s+((v.itens||[]).filter(it=>it.lote===l.id).reduce((s2,it)=>s2+it.qtd,0)),0);
-    const atual=Math.max(0,l.qtdComprada-vendido);
-    est[l.nome]=(est[l.nome]||0)+atual;
+function render(){
+  chips(document.getElementById('marcas'),MARCAS,marcaAtiva,v=>{marcaAtiva=v;render();});
+  chips(document.getElementById('cats'),CATS,catAtiva,v=>{catAtiva=v;render();});
+  const q=document.getElementById('busca').value.trim().toLowerCase();
+  const lista=PRODUTOS.filter(p=>(!marcaAtiva||p.marca===marcaAtiva)&&(!catAtiva||p.categoria===catAtiva)&&(!q||p.nome.toLowerCase().includes(q)));
+  document.getElementById('count').textContent=lista.length+' produto(s) disponível(is)';
+  const grid=document.getElementById('grid');grid.innerHTML='';
+  if(!lista.length){grid.innerHTML='<div class="empty">Nenhum produto encontrado 💜</div>';return;}
+  lista.forEach(p=>{
+    const card=document.createElement('div');card.className='card';
+    const img=p.foto?`<img src="${p.foto}" alt="" loading="lazy"/>`:`<div class="ph">${p.emoji}</div>`;
+    const de=p.de?`<div class="de">de ${brl(p.de)}</div>`:'';
+    const txt=encodeURIComponent(`Olá, Mari! Tenho interesse neste produto do catálogo: ${p.nome} — ${brl(p.preco)}. Ainda está disponível?`);
+    card.innerHTML=`${img}<div class="body"><div class="marca"></div><div class="nome"></div>${de}<div class="preco">${p.de?'por ':''}${brl(p.preco)}</div><a class="btn" target="_blank" rel="noopener" href="https://wa.me/5519991054593?text=${txt}">Pedir pelo WhatsApp</a></div>`;
+    card.querySelector('.marca').textContent=p.marca;
+    card.querySelector('.nome').textContent=p.nome;
+    grid.appendChild(card);
   });
-  return est;
 }
-
-function getProdutos(){
-  const agora=new Date();
-  const est=calcEstoque();
-  return DB.produtos
-    .filter(p=>{
-      const temPreco=p.precoVenda>0||p.precoPromocional>0;
-      const temEstoque=(est[p.nome]||0)>0;
-      return temPreco&&temEstoque;
-    })
-    .map(p=>({...p,_qtd:est[p.nome]||0,_validade:validadeMaisProxima(p.nome)}))
-    .sort((a,b)=>a.nome.localeCompare(b.nome,'pt'));
-}
-
-function filtrar(){
-  renderCatalogo();
-  fecharCats();
-}
-
-function renderChips(){
-  const prods=getProdutos();
-  const temVencendo=prods.some(p=>estaVencendo(p._validade));
-  const temPromocao=prods.some(estaEmPromocao);
-  const cats=['Todas',...(temPromocao?[CAT_PROMOCAO]:[]),...(temVencendo?[CAT_VENCENDO]:[]),...new Set(prods.map(p=>p.categoria).filter(Boolean))].sort((a,b)=>{
-    if(a==='Todas')return -1; if(b==='Todas')return 1;
-    if(a===CAT_PROMOCAO)return -1; if(b===CAT_PROMOCAO)return 1;
-    if(a===CAT_VENCENDO)return -1; if(b===CAT_VENCENDO)return 1;
-    return a.localeCompare(b,'pt');
-  });
-  const bar=document.getElementById('cats-bar');
-  bar.innerHTML=cats.map(c=>`
-    <button class="cat-chip${c===catAtiva?' active':''}" onclick="setCat('${c.replace(/'/g,"\\'")}')">
-      ${c==='Todas'?'🛍️ Todos':c===CAT_VENCENDO||c===CAT_PROMOCAO?c:icone(c)+' '+c}
-    </button>`).join('');
-  // also fill dropdown
-  const drop=document.getElementById('cats-drop');
-  drop.innerHTML=cats.map(c=>`
-    <button class="cat-chip${c===catAtiva?' active':''}" onclick="setCat('${c.replace(/'/g,"\\'")}')">
-      ${c==='Todas'?'🛍️ Todos':c===CAT_VENCENDO||c===CAT_PROMOCAO?c:icone(c)+' '+c}
-    </button>`).join('');
-}
-
-function abrirCats(){
-  const drop=document.getElementById('cats-drop');
-  drop.classList.add('open');
-}
-
-function fecharCats(){
-  document.getElementById('cats-drop')?.classList.remove('open');
-}
-
-function setCat(cat){
-  catAtiva=cat;
-  document.getElementById('busca').value='';
-  renderChips();
-  renderCatalogo();
-  fecharCats();
-}
-
-function renderCatalogo(){
-  const q=(document.getElementById('busca').value||'').toLowerCase().trim();
-  const agora=new Date();
-  let prods=getProdutos();
-  if(q) prods=prods.filter(p=>
-    p.nome.toLowerCase().includes(q)||
-    (p.marca||'').toLowerCase().includes(q)||
-    (p.linha||'').toLowerCase().includes(q)||
-    (p.categoria||'').toLowerCase().includes(q));
-  if(catAtiva===CAT_VENCENDO) prods=prods.filter(p=>estaVencendo(p._validade)).sort((a,b)=>(a._validade||'').localeCompare(b._validade||''));
-  else if(catAtiva===CAT_PROMOCAO) prods=prods.filter(estaEmPromocao).sort((a,b)=>(a.validadePromocao||'9999-99-99').localeCompare(b.validadePromocao||'9999-99-99'));
-  else if(catAtiva&&catAtiva!=='Todas') prods=prods.filter(p=>p.categoria===catAtiva);
-
-  const el=document.getElementById('catalogo');
-
-  if(DB.produtos.length===0){
-    el.innerHTML=`
-      <div class="import-notice">
-        <h3>🌸 Bem-vinda ao Catálogo Digital da Marici!</h3>
-        <p>Para exibir seus produtos aqui, exporte o backup do app principal e importe abaixo.</p>
-        <button class="btn-import" onclick="document.getElementById('importJson').click()">📥 Importar dados do app</button>
-      </div>`;
-    return;
-  }
-
-  if(!prods.length){
-    el.innerHTML=`<div class="empty"><div class="empty-icon">🔍</div><div style="font-weight:700;color:#7c3aed;margin-bottom:.35rem">Nenhum produto encontrado</div><div style="font-size:.82rem">Tente outra busca ou categoria</div></div>`;
-    return;
-  }
-
-  if(catAtiva==='Todas'&&!q){
-    const grupos={};
-    prods.forEach(p=>{const c=p.categoria||'Outros';if(!grupos[c])grupos[c]=[];grupos[c].push(p);});
-    el.innerHTML=Object.entries(grupos).sort(([a],[b])=>a.localeCompare(b,'pt')).map(([cat,items])=>`
-      <div class="section-title">
-        <span style="display:flex;align-items:center;gap:.5rem"><span>${icone(cat)}</span><span>${cat}</span><span style="font-size:.7rem;color:#c4b5d4;margin-left:.2rem">(${items.length})</span></span>
-        <button class="section-share" onclick="compartilharCategoria('${cat.replace(/'/g,"\\'")}')">📤 Categoria</button>
-      </div>
-      <div class="prod-grid">${items.map(p=>cardHtml(p,agora)).join('')}</div>`).join('');
-  } else {
-    const cabecalho=(!q&&catAtiva!=='Todas')?`
-      <div class="section-title">
-        <span style="display:flex;align-items:center;gap:.5rem"><span>${catAtiva===CAT_VENCENDO||catAtiva===CAT_PROMOCAO?catAtiva:icone(catAtiva)+' '+catAtiva}</span><span style="font-size:.7rem;color:#c4b5d4;margin-left:.2rem">(${prods.length})</span></span>
-        <button class="section-share" onclick="compartilharCategoria('${catAtiva.replace(/'/g,"\\'")}')">📤 Categoria</button>
-      </div>`:'';
-    el.innerHTML=`${cabecalho}<div class="prod-grid" style="padding-top:.5rem">${prods.map(p=>cardHtml(p,agora)).join('')}</div>`;
-  }
-}
-
-function cardHtml(p,agora){
-  const promo=p.precoPromocional>0&&(!p.validadePromocao||new Date(p.validadePromocao+'T23:59:59')>agora);
-  const preco=promo?p.precoPromocional:p.precoVenda;
-  const c=cor(p.marca);
-  const img=p.foto
-    ?`<img class="prod-img" src="${p.foto}" loading="lazy" onclick="event.stopPropagation();abrirLightbox('${p.foto.replace(/'/g,"\\'")}')"/>`
-    :`<div class="prod-img-placeholder">${icone(p.categoria)}</div>`;
-  return`<div class="card-wrap">
-    <button class="mini-share" onclick="event.stopPropagation();compartilharProduto(${p.id})" title="Compartilhar este produto">📤</button>
-    <div class="prod-card" onclick="abrirDetalhe(${p.id})">
-      ${img}
-      <div class="prod-body">
-        ${promo?'<div class="prod-badge">🔥 Oferta</div>':''}
-        <div class="prod-nome">${p.nome}</div>
-        <div class="prod-marca" style="color:${c}">${p.marca}${p.linha?' · '+p.linha:''}</div>
-        ${p._validade?`<div style="font-size:.72rem;color:#dc2626;font-weight:800;margin-bottom:.1rem">📅 Vencimento: ${fmtDataCompleta(p._validade)}</div>`:''}
-        ${promo
-          ?`<div class="prod-preco-old">De: ${fmt(p.precoVenda)}</div><div class="prod-promo">Por: ${fmt(preco)}${p.validadePromocao?` <span style="color:#dc2626">até ${fmtData(p.validadePromocao)}</span>`:``}</div>`
-          :`<div class="prod-preco">${fmt(preco)}</div>`}
-        <div class="prod-qtd">✓ ${p._qtd} disponível${p._qtd>1?'is':''}</div>
-      </div>
-    </div>
-  </div>`;
-}
-
-function abrirDetalhe(id){
-  const p=DB.produtos.find(x=>x.id===id);
-  if(!p) return;
-  const agora=new Date();
-  const validade=validadeMaisProxima(p.nome);
-  const promo=p.precoPromocional>0&&(!p.validadePromocao||new Date(p.validadePromocao+'T23:59:59')>agora);
-  const preco=promo?p.precoPromocional:p.precoVenda;
-  const c=cor(p.marca);
-  const ov=document.createElement('div');
-  ov.className='overlay';
-  ov.onclick=e=>{if(e.target===ov)fecharModal(ov);};
-  ov.innerHTML=`<div class="modal">
-    <div class="modal-head">
-      <span class="modal-title">${p.nome}</span>
-      <button class="close-btn" onclick="fecharModal(document.querySelector('.overlay'))">×</button>
-    </div>
-    ${p.foto?`<img src="${p.foto}" style="width:100%;max-height:260px;object-fit:cover;border-radius:.75rem;margin-bottom:1rem;cursor:zoom-in" onclick="abrirLightbox('${p.foto.replace(/'/g,"\\'")}')"/>`:''}
-    <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.75rem">
-      <span style="background:${c}22;color:${c};border:1px solid ${c}44;border-radius:99px;padding:.2rem .65rem;font-size:.75rem;font-weight:700">${p.marca}</span>
-      ${p.linha?`<span style="background:#fdf4ff;color:#9333ea;border:1px solid #e9d5ff;border-radius:99px;padding:.2rem .65rem;font-size:.75rem">${p.linha}</span>`:''}
-      ${p.categoria?`<span style="color:#9ca3af;font-size:.75rem;display:flex;align-items:center">${icone(p.categoria)} ${p.categoria}</span>`:''}
-    </div>
-    ${validade?`<div style="font-size:.85rem;color:#dc2626;font-weight:800;margin-bottom:.4rem">📅 Vencimento: ${fmtDataCompleta(validade)}</div>`:''}
-    ${promo
-      ?`<div style="font-size:.88rem;color:#9ca3af;text-decoration:line-through">De: ${fmt(p.precoVenda)}</div>
-        <div style="font-size:1.8rem;font-weight:900;margin-bottom:.5rem">Por: <span style="color:#9333ea">${fmt(preco)}</span>${p.validadePromocao?` <span style="color:#dc2626;font-size:1.1rem">até ${fmtData(p.validadePromocao)}</span>`:``}</div>`
-      :`<div style="font-size:1.8rem;font-weight:900;color:#16a34a;margin-bottom:.5rem">${fmt(preco)}</div>`}
-    ${p.descricao?`<div style="font-size:.85rem;color:#4b5563;line-height:1.55;margin-bottom:.875rem;padding:.75rem;background:#faf5ff;border-radius:.6rem">${p.descricao}</div>`:''}
-    <div style="background:#f0fdf4;border-radius:.5rem;padding:.5rem .75rem;font-size:.78rem;color:#16a34a;margin-bottom:.875rem;font-weight:600">✓ ${p._qtd||1} unidade(s) disponível(is) para entrega imediata</div>
-    <button onclick="pedir('${p.nome.replace(/'/g,"\\'")}',${preco})" style="width:100%;background:linear-gradient(135deg,#22c55e,#16a34a);border:none;border-radius:.75rem;color:#fff;padding:.9rem;font-size:.95rem;font-weight:700;cursor:pointer;margin-bottom:.5rem">
-      📲 Quero este produto!
-    </button>
-    <button onclick="compartilharProduto(${p.id})" style="width:100%;background:#fdf4ff;border:1.5px solid #e9d5ff;border-radius:.75rem;color:#9333ea;padding:.75rem;font-size:.88rem;font-weight:700;cursor:pointer;margin-bottom:.5rem">
-      📤 Compartilhar este produto
-    </button>
-    <button onclick="fecharModal(document.querySelector('.overlay'))" style="width:100%;background:#f9fafb;border:1px solid #e5e7eb;border-radius:.75rem;color:#6b7280;padding:.75rem;font-size:.88rem;cursor:pointer">
-      Voltar
-    </button>
-  </div>`;
-  document.body.appendChild(ov);
-  document.body.style.overflow='hidden';
-}
-
-function fecharModal(ov){
-  if(ov&&ov.parentNode) ov.parentNode.removeChild(ov);
-  document.body.style.overflow='';
-}
-
-function abrirDetalheCompartilhado(p){
-  const agora=new Date();
-  const promo=p.precoPromocional>0&&(!p.validadePromocao||new Date(p.validadePromocao+'T23:59:59')>agora);
-  const preco=promo?p.precoPromocional:p.precoVenda;
-  const c=cor(p.marca);
-  const ov=document.createElement('div');
-  ov.className='overlay';
-  ov.onclick=e=>{if(e.target===ov)fecharModal(ov);};
-  ov.innerHTML=`<div class="modal">
-    <div class="modal-head">
-      <span class="modal-title">${p.nome}</span>
-      <button class="close-btn" onclick="fecharModal(document.querySelector('.overlay'))">×</button>
-    </div>
-    <div class="prod-img-placeholder" style="border-radius:.75rem;margin-bottom:1rem">${icone(p.categoria)}</div>
-    <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.75rem">
-      <span style="background:${c}22;color:${c};border:1px solid ${c}44;border-radius:99px;padding:.2rem .65rem;font-size:.75rem;font-weight:700">${p.marca}</span>
-      ${p.linha?`<span style="background:#fdf4ff;color:#9333ea;border:1px solid #e9d5ff;border-radius:99px;padding:.2rem .65rem;font-size:.75rem">${p.linha}</span>`:''}
-      ${p.categoria?`<span style="color:#9ca3af;font-size:.75rem;display:flex;align-items:center">${icone(p.categoria)} ${p.categoria}</span>`:''}
-    </div>
-    ${p._validade?`<div style="font-size:.85rem;color:#dc2626;font-weight:800;margin-bottom:.4rem">📅 Vencimento: ${fmtDataCompleta(p._validade)}</div>`:''}
-    ${promo
-      ?`<div style="font-size:.88rem;color:#9ca3af;text-decoration:line-through">De: ${fmt(p.precoVenda)}</div>
-        <div style="font-size:1.8rem;font-weight:900;margin-bottom:.5rem">Por: <span style="color:#9333ea">${fmt(preco)}</span>${p.validadePromocao?` <span style="color:#dc2626;font-size:1.1rem">até ${fmtData(p.validadePromocao)}</span>`:``}</div>`
-      :`<div style="font-size:1.8rem;font-weight:900;color:#16a34a;margin-bottom:.5rem">${fmt(preco)}</div>`}
-    ${p.descricao?`<div style="font-size:.85rem;color:#4b5563;line-height:1.55;margin-bottom:.875rem;padding:.75rem;background:#faf5ff;border-radius:.6rem">${p.descricao}</div>`:''}
-    <button onclick="pedir('${p.nome.replace(/'/g,"\\'")}',${preco})" style="width:100%;background:linear-gradient(135deg,#22c55e,#16a34a);border:none;border-radius:.75rem;color:#fff;padding:.9rem;font-size:.95rem;font-weight:700;cursor:pointer;margin-bottom:.5rem">
-      📲 Quero este produto!
-    </button>
-    <button onclick="fecharModal(document.querySelector('.overlay'))" style="width:100%;background:#f9fafb;border:1px solid #e5e7eb;border-radius:.75rem;color:#6b7280;padding:.75rem;font-size:.88rem;cursor:pointer">
-      Voltar
-    </button>
-  </div>`;
-  document.body.appendChild(ov);
-  document.body.style.overflow='hidden';
-}
-
-function renderCatalogoCompartilhado(cat,itens){
-  const agora=new Date();
-  const el=document.getElementById('catalogo');
-  el.innerHTML=`
-    <div class="section-title"><span style="display:flex;align-items:center;gap:.5rem"><span>${icone(cat)}</span><span>${cat}</span></span></div>
-    <div class="prod-grid">${itens.map(p=>{
-      const promo=p.precoPromocional>0&&(!p.validadePromocao||new Date(p.validadePromocao+'T23:59:59')>agora);
-      const preco=promo?p.precoPromocional:p.precoVenda;
-      const c=cor(p.marca);
-      return`<div class="prod-card" onclick='abrirDetalheCompartilhado(${JSON.stringify(p).replace(/'/g,"&apos;")})'>
-        <div class="prod-img-placeholder">${icone(cat)}</div>
-        <div class="prod-body">
-          ${promo?'<div class="prod-badge">🔥 Oferta</div>':''}
-          <div class="prod-nome">${p.nome}</div>
-          <div class="prod-marca" style="color:${c}">${p.marca}${p.linha?' · '+p.linha:''}</div>
-          ${promo
-            ?`<div class="prod-preco-old">De: ${fmt(p.precoVenda)}</div><div class="prod-promo">Por: ${fmt(preco)}${p.validadePromocao?` <span style="color:#dc2626">até ${fmtData(p.validadePromocao)}</span>`:``}</div>`
-            :`<div class="prod-preco">${fmt(preco)}</div>`}
-        </div>
-      </div>`;
-    }).join('')}</div>`;
-}
-
-function pedir(nome,preco){
-  const texto=`Olá! Vi no *Catálogo Digital da Marici* e gostaria de encomendar:\n\n🌸 *${nome}*\n💰 ${fmt(preco)}\n\nPode me atender? 😊`;
-  fecharModal(document.querySelector('.overlay'));
-  window.location.href='https://wa.me/'+WHATS+'?text='+encodeURIComponent(texto);
-}
-
-function abrirLightbox(src){
-  const lb=document.createElement('div');
-  lb.className='lightbox';
-  lb.innerHTML=`<img src="${src}"/>`;
-  lb.onclick=()=>document.body.removeChild(lb);
-  document.body.appendChild(lb);
-}
-
-function compartilhar(){
-  const url=window.location.origin+window.location.pathname;
-  const texto=`🌸 *Catálogo Digital da Marici*\n\nVeja os produtos disponíveis para entrega imediata!\n👇 ${url}`;
-  if(navigator.share){
-    navigator.share({title:'Catálogo Digital da Marici',text:texto}).catch(()=>
-      window.location.href='https://wa.me/?text='+encodeURIComponent(texto));
-  } else {
-    window.location.href='https://wa.me/?text='+encodeURIComponent(texto);
-  }
-}
-
-async function compartilharProduto(id){
-  const p=DB.produtos.find(x=>x.id===id);
-  if(!p) return;
-  const agora=new Date();
-  const promo=p.precoPromocional>0&&(!p.validadePromocao||new Date(p.validadePromocao+'T23:59:59')>agora);
-  const preco=promo?p.precoPromocional:p.precoVenda;
-  const linkPedido='https://wa.me/'+WHATS;
-  const validade=validadeMaisProxima(p.nome);
-  const precoTexto=promo
-    ?`🔥💰 *Oferta* 💰🔥\nde: ~${fmt(p.precoVenda)}~\npor: *${fmt(preco)}${p.validadePromocao?` até ${fmtData(p.validadePromocao)}`:''}*`
-    :`💰 ${fmt(preco)}`;
-  const texto=`🌸 *${p.nome}*\n${p.marca}${p.linha?' · '+p.linha:''}\n${validade?`📅 *Vencimento: ${fmtDataCompleta(validade)}*\n`:''}${precoTexto}${p.descricao?`\n\n${p.descricao}`:''}\n\n👉 Peça direto pelo WhatsApp: ${linkPedido}`;
-
-  // tenta compartilhar com a foto do produto quando possível
-  if(p.foto&&navigator.canShare){
-    try{
-      const blob=dataURItoBlob(p.foto);
-      const file=new File([blob],'produto.jpg',{type:blob.type||'image/jpeg'});
-      if(navigator.canShare({files:[file]})){
-        await navigator.share({files:[file],text:texto,title:p.nome});
-        return;
-      }
-    }catch(e){/* segue para o fallback abaixo */}
-  }
-
-  if(navigator.share){
-    navigator.share({title:p.nome,text:texto}).catch(()=>
-      window.location.href='https://wa.me/?text='+encodeURIComponent(texto));
-  } else {
-    window.location.href='https://wa.me/?text='+encodeURIComponent(texto);
-  }
-}
-
-async function compartilharCategoria(cat){
-  const agora=new Date();
-  const prods=cat===CAT_VENCENDO
-    ?getProdutos().filter(p=>estaVencendo(p._validade)).sort((a,b)=>(a._validade||'').localeCompare(b._validade||''))
-    :cat===CAT_PROMOCAO
-    ?getProdutos().filter(estaEmPromocao).sort((a,b)=>(a.validadePromocao||'9999-99-99').localeCompare(b.validadePromocao||'9999-99-99'))
-    :getProdutos().filter(p=>p.categoria===cat);
-  if(!prods.length) return;
-  const url=new URL(window.location.origin+window.location.pathname);
-  url.searchParams.set('c',cat);
-  const LIMITE=10;
-  url.searchParams.set('cd',b64Enc(prods.slice(0,LIMITE).map(p=>({id:p.id,nome:p.nome,marca:p.marca,linha:p.linha,precoVenda:p.precoVenda,precoPromocional:p.precoPromocional,validadePromocao:p.validadePromocao}))));
-  const lista=prods.slice(0,LIMITE).map(p=>{
-    const promo=p.precoPromocional>0&&(!p.validadePromocao||new Date(p.validadePromocao+'T23:59:59')>agora);
-    const preco=promo?p.precoPromocional:p.precoVenda;
-    const validade=validadeMaisProxima(p.nome);
-    const ate=promo&&p.validadePromocao?` até ${fmtData(p.validadePromocao)}`:'';
-    return `• ${p.nome} — ${fmt(preco)}${ate}${validade?` (venc. ${fmtData(validade)})`:''}`;
-  }).join('\n');
-  const extra=prods.length>LIMITE?`\n…e mais ${prods.length-LIMITE} produto(s)`:'';
-  const tituloCat=cat===CAT_VENCENDO||cat===CAT_PROMOCAO?`*${cat}`:`${icone(cat)} *${cat}`;
-  const texto=`${tituloCat} — Marici Yabuki*\n\n${lista}${extra}\n\n👉 Veja tudo e peça: ${url.toString()}`;
-
-  // tenta compartilhar junto com as fotos dos produtos (limitado pra não sobrecarregar)
-  if(navigator.canShare){
-    try{
-      const comFoto=prods.filter(p=>p.foto).slice(0,LIMITE);
-      if(comFoto.length){
-        const files=comFoto.map((p,i)=>{
-          const blob=dataURItoBlob(p.foto);
-          return new File([blob],`produto${i+1}.jpg`,{type:blob.type||'image/jpeg'});
-        });
-        if(navigator.canShare({files})){
-          await navigator.share({files,text:texto,title:cat+' — Marici Yabuki'});
-          return;
-        }
-      }
-    }catch(e){/* segue para o fallback abaixo */}
-  }
-
-  if(navigator.share){
-    navigator.share({title:cat+' — Marici Yabuki',text:texto}).catch(()=>
-      window.location.href='https://wa.me/?text='+encodeURIComponent(texto));
-  } else {
-    window.location.href='https://wa.me/?text='+encodeURIComponent(texto);
-  }
-}
-
-function importarDados(e){
-  const file=e.target.files[0];
-  if(!file) return;
-  const r=new FileReader();
-  r.onload=ev=>{
-    try{
-      const d=JSON.parse(ev.target.result);
-      if(!d.produtos) throw new Error('Arquivo inválido');
-      localStorage.setItem(LS,JSON.stringify(d));
-      carregar();
-      renderChips();
-      renderCatalogo();
-      alert('✅ Dados importados! '+d.produtos.length+' produtos carregados.');
-    }catch(err){alert('Erro ao importar: '+err.message);}
-  };
-  r.readAsText(file,'UTF-8');
-  e.target.value='';
-}
-
-// Fechar dropdown ao clicar fora
-document.addEventListener('click',e=>{
-  if(!e.target.closest('.search-wrap')){
-    fecharCats();
-  }
-});
-
-function aplicarLinkCompartilhado(){
-  const params=new URLSearchParams(window.location.search);
-  const catParam=params.get('c');
-  const prodParam=params.get('p');
-  const pdParam=params.get('pd');
-  const cdParam=params.get('cd');
-
-  if(prodParam){
-    const id=Number(prodParam);
-    const local=!isNaN(id)?DB.produtos.find(x=>x.id===id):null;
-    const localTemEstoque=local&&(calcEstoque()[local.nome]||0)>0;
-    renderChips();
-    renderCatalogo();
-    if(localTemEstoque){
-      setTimeout(()=>abrirDetalhe(id),80);
-    } else if(pdParam){
-      const dados=b64Dec(pdParam);
-      if(dados) setTimeout(()=>abrirDetalheCompartilhado(dados),80);
-    }
-    return;
-  }
-
-  if(catParam){
-    catAtiva=catParam;
-    renderChips();
-    const temLocal=catParam===CAT_VENCENDO
-      ?getProdutos().some(p=>estaVencendo(p._validade))
-      :catParam===CAT_PROMOCAO
-      ?getProdutos().some(estaEmPromocao)
-      :getProdutos().some(p=>p.categoria===catParam);
-    if(temLocal){
-      renderCatalogo();
-    } else if(cdParam){
-      const dados=b64Dec(cdParam);
-      if(dados&&dados.length) renderCatalogoCompartilhado(catParam,dados);
-      else renderCatalogo();
-    } else {
-      renderCatalogo();
-    }
-    return;
-  }
-
-  renderChips();
-  renderCatalogo();
-}
-
-carregar();
-aplicarLinkCompartilhado();
-
-window.addEventListener('storage',e=>{
-  if(e.key===LS){carregar();renderChips();renderCatalogo();}
-});
+document.getElementById('busca').addEventListener('input',render);
+render();
 </script>
 </body>
 </html>
